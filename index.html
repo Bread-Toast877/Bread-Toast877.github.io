@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sacha | Mechanical Engineering Portfolio</title>
+<meta name="description" content="Portfolio of Sacha, mechanical engineering student at Georgia Tech.">
+<style>
+  /* ===== Theme: edit these to restyle the whole page ===== */
+  :root {
+    --paper: #f6f5f1;
+    --ink: #1b1d21;
+    --muted: #5d6169;
+    --line: #d9d7cf;
+    --accent: #d9531e;      /* safety orange */
+    --card: #ffffff;
+    --max: 1080px;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background-color: var(--paper);
+    /* faint drafting grid */
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 40px 40px;
+    background-attachment: fixed;
+    line-height: 1.6;
+    font-size: 17px;
+  }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .label {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* ===== Nav ===== */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(246,245,241,.92);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+  nav .logo { font-family: var(--mono); font-weight: 700; text-decoration: none; }
+  nav ul { list-style: none; display: flex; gap: 24px; }
+  nav ul a { text-decoration: none; font-size: 15px; color: var(--muted); }
+  nav ul a:hover { color: var(--ink); }
+
+  /* ===== Hero ===== */
+  .hero { padding: 96px 0 72px; }
+  .hero h1 { font-size: clamp(40px, 7vw, 72px); line-height: 1.05; letter-spacing: -.02em; margin: 12px 0 20px; }
+  .hero p.lead { font-size: 20px; color: var(--muted); max-width: 640px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0; }
+  .badge {
+    font-family: var(--mono); font-size: 13px;
+    border: 1px solid var(--ink); padding: 4px 10px; background: var(--card);
+  }
+  .badge.accent { border-color: var(--accent); color: var(--accent); }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-block; padding: 12px 20px; text-decoration: none; font-weight: 600; font-size: 15px;
+    border: 2px solid var(--ink);
+  }
+  .btn.primary { background: var(--ink); color: var(--paper); }
+  .btn:hover { transform: translate(-2px,-2px); box-shadow: 4px 4px 0 var(--accent); }
+
+  /* ===== Sections ===== */
+  section { padding: 72px 0; border-top: 1px solid var(--line); }
+  section h2 { font-size: 34px; letter-spacing: -.01em; margin: 6px 0 32px; }
+
+  /* ===== Project cards ===== */
+  .projects { display: grid; gap: 32px; }
+  .project {
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: 0;
+    background: var(--card); border: 1px solid var(--ink);
+  }
+  .project:nth-child(even) .media { order: 2; }
+  .media { border-right: 1px solid var(--ink); min-height: 280px; }
+  .project:nth-child(even) .media { border-right: none; border-left: 1px solid var(--ink); }
+  .media img { width: 100%; height: 100%; object-fit: cover; }
+  .placeholder {
+    height: 100%; min-height: 280px; display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 13px; color: var(--muted); text-align: center; padding: 20px;
+    background:
+      repeating-linear-gradient(45deg, transparent 0 12px, rgba(0,0,0,.035) 12px 24px);
+  }
+  .body { padding: 28px; }
+  .body h3 { font-size: 24px; margin: 6px 0 4px; }
+  .role { color: var(--muted); font-size: 15px; margin-bottom: 14px; }
+  .body ul { padding-left: 18px; margin-bottom: 16px; }
+  .body li { margin-bottom: 6px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-family: var(--mono); font-size: 12px; background: var(--paper); border: 1px solid var(--line); padding: 2px 8px; }
+  .more { display: inline-block; margin-top: 16px; font-weight: 600; font-size: 15px; color: var(--accent); }
+
+  /* ===== Skills ===== */
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .box { background: var(--card); border: 1px solid var(--ink); padding: 24px; }
+  .box h3 { font-size: 18px; margin-bottom: 10px; }
+  .box ul { list-style: none; }
+  .box li { padding: 4px 0; border-bottom: 1px dashed var(--line); font-size: 15px; }
+  .box li:last-child { border-bottom: none; }
+
+  /* ===== Experience ===== */
+  .timeline { display: grid; gap: 20px; }
+  .job { display: grid; grid-template-columns: 180px 1fr; gap: 24px; background: var(--card); border: 1px solid var(--ink); padding: 24px; }
+  .job .when { font-family: var(--mono); font-size: 14px; color: var(--muted); }
+  .job h3 { font-size: 20px; }
+  .job .org { color: var(--muted); margin-bottom: 8px; }
+  .job ul { padding-left: 18px; }
+
+  /* ===== Contact ===== */
+  .contact { text-align: center; }
+  .contact h2 { margin-bottom: 12px; }
+  .contact p { color: var(--muted); margin-bottom: 28px; }
+  .contact .buttons { justify-content: center; }
+
+  footer { padding: 32px 0; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+  /* ===== Mobile ===== */
+  @media (max-width: 800px) {
+    nav ul { display: none; }
+    .project { grid-template-columns: 1fr; }
+    .project .media, .project:nth-child(even) .media { order: 0; border: none; border-bottom: 1px solid var(--ink); }
+    .grid3 { grid-template-columns: 1fr; }
+    .job { grid-template-columns: 1fr; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= NAV ================= -->
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">SACHA_</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="label">Mechanical Engineering · Georgia Tech · Class of 2028</div>
+    <h1>Hi, I'm Sacha.<br>I design and build things.</h1>
+    <p class="lead">
+      <!-- EDIT: one or two sentences about what you like to work on -->
+      Mechanical engineering student focused on design, CAD, and hands-on fabrication,
+      from motorsport powertrain work to laser-cut aircraft kits.
+    </p>
+    <div class="badges">
+      <span class="badge accent">SOLIDWORKS CSWP</span>
+      <span class="badge">GD&amp;T</span>
+      <span class="badge">Fabrication</span>
+      <!-- EDIT: add or remove badges -->
+    </div>
+    <div class="buttons">
+      <a class="btn primary" href="#projects">See my work</a>
+      <!-- EDIT: upload resume.pdf to the repo root -->
+      <a class="btn" href="resume.pdf" target="_blank">Résumé (PDF)</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects">
+  <div class="wrap">
+    <div class="label">01 / Selected work</div>
+    <h2>Projects</h2>
+
+    <div class="projects">
+
+      <!-- ===== PROJECT 1 ===== -->
+      <article class="project">
+        <div class="media">
+          <!-- To use a real photo, replace the div below with:
+               <img src="images/wreck-racing.jpg" alt="Describe the photo"> -->
+          <div class="placeholder">Add photo:<br>images/wreck-racing.jpg</div>
+        </div>
+        <div class="body">
+          <div class="label">PRJ-01 · Motorsport</div>
+          <h3>Wreck Racing: Twin-Engine Civic</h3>
+          <p class="role">Aero &amp; Powertrain teams · Georgia Tech</p>
+          <ul>
+            <!-- EDIT: what YOU did, with numbers where you can -->
+            <li>What problem were you solving?</li>
+            <li>What did you design, analyze, or build?</li>
+            <li>What was the result (weight saved, tolerance held, time cut)?</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">SOLIDWORKS</span>
+            <span class="tag">Fabrication</span>
+            <span class="tag">Tool / skill</span>
+          </div>
+          <!-- Optional: link to a detail page or PDF -->
+          <!-- <a class="more" href="wreck-racing.html">Read more →</a> -->
+        </div>
+      </article>
+
+      <!-- ===== PROJECT 2 ===== -->
+      <article class="project">
+        <div class="media">
+          <div class="placeholder">Add photo:<br>images/cub-kit.jpg</div>
+        </div>
+        <div class="body">
+          <div class="label">PRJ-02 · Design for manufacture</div>
+          <h3>1/6 Scale Piper J-3 Cub Laser-Cut Kit</h3>
+          <p class="role">Personal project</p>
+          <ul>
+            <li>Goal of the project</li>
+            <li>Design approach: how parts were laid out, joined, and nested for cutting</li>
+            <li>Outcome and what you'd change next time</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">SOLIDWORKS</span>
+            <span class="tag">Laser cutting</span>
+            <span class="tag">Tool / skill</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== PROJECT 3 ===== -->
+      <article class="project">
+        <div class="media">
+          <div class="placeholder">Add photo:<br>images/me2110.jpg</div>
+        </div>
+        <div class="body">
+          <div class="label">PRJ-03 · Design studio</div>
+          <h3>ME 2110 Design Project</h3>
+          <p class="role">Team 4 · Creative Decisions and Design</p>
+          <ul>
+            <li>The challenge your team was given</li>
+            <li>Your role on the team and the subsystem you owned</li>
+            <li>How it performed</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Prototyping</span>
+            <span class="tag">Mechanisms</span>
+            <span class="tag">Tool / skill</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Copy an <article class="project"> block to add more projects -->
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills">
+  <div class="wrap">
+    <div class="label">02 / Toolbox</div>
+    <h2>Skills</h2>
+    <div class="grid3">
+      <div class="box">
+        <h3>CAD &amp; Design</h3>
+        <ul>
+          <li>SOLIDWORKS (CSWP)</li>
+          <li>GD&amp;T</li>
+          <li>Engineering drawings</li>
+          <li>Add more…</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Fabrication</h3>
+        <ul>
+          <li>Laser cutting</li>
+          <li>Add: machining, welding, 3D printing…</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Software &amp; Analysis</h3>
+        <ul>
+          <li>Python</li>
+          <li>C# / SQL</li>
+          <li>SystemVerilog</li>
+          <li>Power-systems modeling</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section id="experience">
+  <div class="wrap">
+    <div class="label">03 / Experience</div>
+    <h2>Experience</h2>
+    <div class="timeline">
+      <div class="job">
+        <div class="when">20XX – Present</div>
+        <div>
+          <h3>Intern</h3>
+          <div class="org">LCG Consulting</div>
+          <ul>
+            <li>Power systems modeling and transmission planning analysis for ERCOT and other markets</li>
+            <li>Data center siting studies using production cost simulation</li>
+            <li>EDIT: a highlight with a concrete outcome</li>
+          </ul>
+        </div>
+      </div>
+      <div class="job">
+        <div class="when">20XX – Present</div>
+        <div>
+          <h3>Team Member, Aero &amp; Powertrain</h3>
+          <div class="org">Wreck Racing, Georgia Tech</div>
+          <ul>
+            <li>EDIT: your responsibilities</li>
+          </ul>
+        </div>
+      </div>
+      <!-- Copy a <div class="job"> block to add more -->
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <div class="label">04 / Contact</div>
+    <h2>Let's talk.</h2>
+    <p>Looking for Summer 2027 mechanical engineering internships.</p>
+    <div class="buttons">
+      <!-- EDIT: your real links -->
+      <a class="btn primary" href="mailto:you@example.com">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/your-profile" target="_blank">LinkedIn</a>
+      <a class="btn" href="https://github.com/yourusername" target="_blank">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Sacha</span>
+    <span>Built with HTML &amp; GitHub Pages</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
