@@ -35,26 +35,26 @@
   <!-- ===== Header ===== -->
   <header class="p-head">
     <a class="back" href="index.html#projects">← All projects</a>
-    <div class="label" style="margin-top:24px">01 · Piper Cub</div>
+    <div class="label" style="margin-top:24px">02 · ME 2110 Competition Robot</div>
     <!--<h1>Wreck Racing: Twin-Engine Civic</h1>-->
     <p class="lead">
       <!-- EDIT: one or two sentences. What is it, and what was your part? -->
-      A 1/6 scale Piper J-3 Cub designed from scratch as a laser-cut plywood kit, where every part is flat, cut on a laser, and assembled by hand into a display model.
+      An autonomous robot built by a four-person team for ME 2110's final competition. It completed every field task in a 40-second run and finished in the top 16 of 84 teams.
     </p>
   </header>
 
   <!-- ===== Cover image ===== -->
   <div class="cover">
     <!-- Replace with: <img src="images/wreck-racing-cover.jpg" alt="Describe the photo"> -->
-    <img src="Portfolio-Images/Piper Cub Frame Outline.png" alt="3D sketch of cub frame">
+    <img src="Portfolio-Images/robot1.png" alt="Final Robot">
   </div>
 
   <!-- ===== Spec sheet (like a drawing title block) ===== -->
   <dl class="specs">
     <div><dt>Role</dt><dd>Designer, Builder</dd></div>
-    <div><dt>Status</dt><dd>In Progress</dd></div>
+    <div><dt>Status</dt><dd>Completed</dd></div>
     <div><dt>Timeline</dt><dd>Fall 2026 - Present</dd></div>
-    <div><dt>Tools</dt><dd>SOLIDWORKS, Trotec Laser Cutter</dd></div>
+    <div><dt>Tools</dt><dd>SOLIDWORKS, Laser Cutter, 3D Printer, Arduino</dd></div>
   </dl>
 
   <!-- ===== Body with side menu ===== -->
@@ -72,7 +72,7 @@
       <section id="overview">
         <div class="label">01</div>
         <h2>Overview</h2>
-        <p>The J-3 Cub is one of the most recognizable light aircraft ever built. I wanted to see whether its welded-tube fuselage and fabric-covered wings could be turned into a kit made only of flat plywood parts. I'm building it as a display piece, which let me focus on accuracy and fit rather than flight loads.</p>
+        <p>ME 2110 (Creative Decisions and Design) ends with a head-to-head robot competition. Each team gets the same field, a 40-second autonomous run and a $120 budget, and has to choose which tasks to attempt and design a robot to complete them. Our team built a robot that completed every task on the field, including precision grabbing and dispensing, reaching, and item routing.</p>
       </section>
 
       <section id="challenges">
@@ -80,10 +80,10 @@
         <h2>Design Challenges</h2>
         <p></p>
         <ul>
-          <li>Every part has to be flat and cut from one stock thickness, 1/8" plywood</li>
-          <li>Parts lock together with slots and tabs, so the fit has to be tight enough to hold its shape but loose enough to assemble by hand</li>
-          <li>Joints often connect parts that sit in different planes, such as formers meeting stringers and ribs meeting spars. Small errors add up across those joints</li>
-          <li>Original engineering drawings are hard to find and were made in the 1940s</li>
+          <li>Fully autonomous, so no driver could correct mistakes during the run</li>
+          <li>40 seconds to complete every task, which made timing and sequencing as important as the mechanisms</li>
+          <li>A $120 budget for all motors, sensors and materials</li>
+          <li>Must be robust and easily repairable in case of damage during the competition</li>
         </ul>
       </section>
 
@@ -92,10 +92,10 @@
         <h2>Design process</h2>
         <p></p>
         </ul>
-          <li>Collect original engineering drawings and calculate new dimensions at reduced scale</li>
-          <li>Fully sketch the fuselage tubing in SOLIDWORKS</li>
-          <li>Extrude fuselage sketch into parts that can be cut from a flat sheet, incorporating joints for secure connection</li>
-
+          <li>Defining the problem: We ranked customer requirements in a House of Quality, broke the robot's job into a function tree, and turned the results into a specification sheet with measurable targets</li>
+          <li>Concept Selection: We used a morphological chart to select the best combination of mechanisms for our customer requirements</li>
+          <li>My subsystem: Designed and built a 3-tiered frame to be cut from mdf and fit with finger joints. Fastened with standardized 8-32 hardware and hammer inserts to ensure ease of assembly. Designed and built a dispenser mechanism using a limit switch to detect block heights triggering a solenoid to dispense ping pong balls into correct section of rotating centerpiece. Designed and built a drivetrain using a 1:1 herringbone gear ratio to allow for speed and power.</li>
+          <li>Testing and iteration: The course was structured to have mock competitions every 2 weeks so robot was rebuilt from the ground up each time based on our findings.</li>
         <div class="gallery">
           <figure>
             <!-- Replace with: <img src="images/wreck-racing-1.jpg" alt="..."> -->
@@ -147,9 +147,9 @@
 
   <!-- ===== Previous / Next project ===== -->
   <div class="pager">
-    <a href="index.html#projects">
+    <a href="piper-cub.html">
       <span class="label">← Back</span>
-      <strong>All projects</strong>
+      <strong>Piper J3 Cub Model</strong>
     </a>
     <a class="next" href="2110-bot.html">
       <span class="label">Next →</span>
