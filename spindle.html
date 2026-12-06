@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- EDIT: page title shown in the browser tab -->
-<title>SiliconJackts: RISC V CPU</title>
+<title>ME 1670: CAT 50 Spindle Design</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -35,11 +35,11 @@
   <!-- ===== Header ===== -->
   <header class="p-head">
     <a class="back" href="index.html#projects">← All projects</a>
-    <div class="label" style="margin-top:24px">03 · SiliconJackets RISC V CPU</div>
+    <div class="label" style="margin-top:24px">05 · CAT 50 Spindle Design</div>
     <!--<h1>Wreck Racing: Twin-Engine Civic</h1>-->
     <p class="lead">
       <!-- EDIT: one or two sentences. What is it, and what was your part? -->
-      A parametric design tool that turns a few slider inputs into a complete water bottle model, so the Circular Economy VIP team could explore hundreds of designs for its biodegradable PLA bottle without remodeling each one by hand.
+      A complete machining spindle designed in SOLIDWORKS, from the CAT50 tool interface and the spring-clamped drawbar to the bearing supports and a full manufacturing drawing package.
   </header>
 
   <!-- ===== Cover image ===== -->
@@ -50,10 +50,10 @@
 
   <!-- ===== Spec sheet (like a drawing title block) ===== -->
   <dl class="specs">
-    <div><dt>Role</dt><dd>Undergraduate Researcher</dd></div>
+    <div><dt>Role</dt><dd>Designer</dd></div>
     <div><dt>Status</dt><dd>Completed</dd></div>
-    <div><dt>Timeline</dt><dd>Spring 2026</dd></div>
-    <div><dt>Tools</dt><dd>SOLIDWORKS, MATLAB, SOLIDWORKS Visualize</dd></div>
+    <div><dt>Timeline</dt><dd>Fall 2025</dd></div>
+    <div><dt>Tools</dt><dd>SOLIDWORKS</dd></div>
   </dl>
 
   <!-- ===== Body with side menu ===== -->
@@ -70,7 +70,7 @@
       <section id="overview">
         <div class="label">01</div>
         <h2>Overview</h2>
-        <p>Georgia Tech's Circular Economy VIP (Vertically Integrated Projects) researches products that can be made, used and returned to the material stream without waste. The team was developing a water bottle from its own biodegradable PLA, and needed a fast way to explore bottle shapes against the material's limits. My part was to build the design tool: a parametric model where changing a few key dimensions regenerates the whole bottle.</p>
+        <p>A spindle is the heart of a machining center. It holds the cutting tool, spins it at speed and has to grip it rigidly enough to cut metal accurately. For ME 1670, I designed a complete motorized spindle around a CAT50 toolholder with an ER32 collet chuck. That meant designing the internal mechanism that clamps and releases the tool, supporting the spindle on bearings, and documenting the whole assembly well enough to build it.</p>
       </section>
 
       <section id="challenges">
@@ -78,10 +78,10 @@
         <h2>Design Challenges</h2>
         <p></p>
         <ul>
-          <li>Speed of iteration. Remodeling a bottle by hand for every design idea was too slow to explore the design space properly</li>
-          <li>Valid geometry across every combination. The model had to rebuild cleanly at any slider setting without broken features or failed rebuilds</li>
-          <li>Usable by non-CAD users. Teammates without SOLIDWORKS experience needed to be able to generate designs</li>
-          <li>Integration with SOLIDWORKS. Writing the sliders themselves in MATLAB was fairly trivial, but translating those results into a physical model was where the difficulty came from</li>
+          <li>Clamping and releasing the tool. The drawbar has to pull the toolholder into the taper with high force, then release it on command for tool changes</li>
+          <li>Rigidity under cutting loads. The bearings have to take both radial and axial loads without letting the spindle deflect</li>
+          <li>Assembly and maintenance. With 100+ parts, the design had to go together in a logical order, line parts up accurately and still allow servicing</li>
+          <li>Manufacturability. Every custom part had to be fully drawn and toleranced so it could actually be made</li>
         </ul>
       </section>
 
@@ -90,24 +90,10 @@
         <h2>Design process</h2>
         <p></p>
         </ul>
-          <li>Defining the parameters: I chose the inputs that control the bottle's shape based on our team's design document derived from measurments from existing water bottles as well as government regulations.</li>
-          <li>Building the parametric model: I plotted the key dimensions in solidworks on a grid that I then connected with curves that could be manipulated by design tables.</li>
-          <li>Automating it: I built a MATLAB interface with sliders for each parameter. MATLAB writes the values to an Excel design table, and SOLIDWORKS rebuilds the model from that table, so many variants can be created at once.</li>
-          <li>Presenting: I demonstrated the tool to the team and faculty at the end-of-term review and got feedback from industry professionals at Dassault Systèmes.</li>
-        <div class="gallery">
-          <figure>
-            <!-- Replace with: <img src="images/wreck-racing-1.jpg" alt="..."> -->
-            <img src="Portfolio-Images/Bottle Render (3).jpg" alt="Bottle Render 1">
-            <figcaption>Fig. 1: A bottle designed by combining dimensions of industry leading bottles</figcaption>
-          </figure>
-          <figure>
-            <!-- Replace with: <img src="images/wreck-racing-1.jpg" alt="..."> -->
-            <img src="Portfolio-Images/Bottle Render 2.jpg" alt="Bottle Render 2">
-            <figcaption>Fig. 2: A render of a bottle design presented to industry experts</figcaption>
-          </figure>
-          <figure>
-          </figure>
-        </div>
+          <li>Tool clamping: I designed a drawbar that pulls the CAT50 toolholder into the spindle taper using a 30-disc Belleville spring stack. Belleville discs give very high force in a small space, and the way they're stacked sets the balance between clamping force and travel: nested discs add force, while alternating discs add stroke. I used manufacturer load-deflection data to size the stack. A pneumatic cylinder compresses the stack to release the tool.</li>
+          <li>Bearing support: I supported the spindle on 5 high-load crossed-roller bearings, which carry radial and axial loads in a single bearing and keep the assembly compact and stiff.</li>
+          <li>Design for assembly and maintenance: I used tongue-and-groove features to line up mating parts, standardized counterbored M10 fasteners throughout, split the design into modular subassemblies, and added grease fittings so the bearings can be lubricated in service.</li>
+          <li>Documentation: I produced a full drawing package with section and detail views, thread callouts, multi-level BOMs that call out off-the-shelf McMaster-Carr parts, and step-by-step assembly instructions.</li>
 
         <!-- Optional: link a drawing or report PDF you uploaded to the repo -->
         <p><a class="more" href="docs/SOLIDWORKS Parametrization-Sacha Deb.pdf" target="_blank">View drawing (PDF) →</a></p>
