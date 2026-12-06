@@ -195,3 +195,24 @@ figcaption { font-family: var(--mono); font-size: 12px; color: var(--muted); pad
   .gallery, .stats { grid-template-columns: 1fr; }
   .pager { flex-direction: column; }
 }
+
+/* ===== Gallery: show whole image, enlarge on hover ===== */
+figure img { object-fit: contain; background: var(--card); }
+
+@media (hover: hover) {
+  figure { position: relative; }
+  figure img {
+    cursor: zoom-in;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  /* left-column images grow to the right, right-column images grow to the left */
+  figure:nth-child(odd) img  { transform-origin: left center; }
+  figure:nth-child(even) img { transform-origin: right center; }
+
+  figure:hover { z-index: 5; }
+  figure:hover img {
+    transform: scale(1.6);
+    border: 1px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--accent);
+  }
+}
