@@ -1,1 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- EDIT: page title shown in the browser tab -->
+<title>SiliconJackts: RISC V CPU</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+<!--
+  PROJECT PAGE TEMPLATE
+  To make another project page:
+    1. Copy this file and rename it (e.g. cub-kit.html, me2110.html).
+    2. Make sure the card on index.html has the same href.
+    3. Replace the text marked EDIT and the photo placeholders.
+    4. Update the "Previous / Next" links at the bottom.
+-->
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="index.html">SACHA_</a>
+    <ul>
+      <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="index.html#skills">Skills</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ===== Header ===== -->
+  <header class="p-head">
+    <a class="back" href="index.html#projects">← All projects</a>
+    <div class="label" style="margin-top:24px">03 · SiliconJackets RISC V CPU</div>
+    <!--<h1>Wreck Racing: Twin-Engine Civic</h1>-->
+    <p class="lead">
+      <!-- EDIT: one or two sentences. What is it, and what was your part? -->
+      A small RISC-V processor I designed, verified and laid out as part of SiliconJackets' onboarding for Georgia Tech's student chip design team, following the same flow used to build real chips.
+    </p>
+  </header>
+
+  <!-- ===== Cover image ===== -->
+  <div class="cover">
+    <!-- Replace with: <img src="images/wreck-racing-cover.jpg" alt="Describe the photo"> -->
+    <img src="Portfolio-Images/cpu.png" alt="Final CPU Layout">
+  </div>
+
+  <!-- ===== Spec sheet (like a drawing title block) ===== -->
+  <dl class="specs">
+    <div><dt>Role</dt><dd>Designer, Verification Engineer</dd></div>
+    <div><dt>Status</dt><dd>Completed</dd></div>
+    <div><dt>Timeline</dt><dd>Fall 2026</dd></div>
+    <div><dt>Tools</dt><dd>SystemVerilog, Cadence Software</dd></div>
+  </dl>
+
+  <!-- ===== Body with side menu ===== -->
+  <div class="p-body">
+    <ul class="toc">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#problem">Design Challenges</a></li>
+      <li><a href="#process">Design Process</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#learned">What I learned</a></li>
+    </ul>
+
+    <div class="p-content">
+
+      <section id="overview">
+        <div class="label">01</div>
+        <h2>Overview</h2>
+        <p>SiliconJackets is Georgia Tech's student team for designing and taping out chips. New members go through three onboarding tracks built around one shared project, a small CPU. I completed all three: digital design (writing the processor), design verification (proving it works) and physical design (turning the code into a chip layout). I came in with no hardware design experience, so this was my first time building logic at the register-transfer level.</p>
+      </section>
+
+      <section id="challenges">
+        <div class="label">02</div>
+        <h2>Design Challenges</h2>
+        <p></p>
+        <ul>
+          <li>A new way of thinking. Hardware runs in parallel on every clock edge, so the design is about timing and data flow, not a sequence of steps like software</li>
+          <li>Exact instruction behavior. The CPU had to run a required set of instructions (add, addi, sub, sll, srl, lw, sw, beq and ebreak) exactly as the RISC-V spec defines them</li>
+          <li>Working with given scaffolding. The fetch unit, register file, SRAM macros and memory controller were provided, so my datapath had to match their interfaces and timing</li>
+          <li>Proving correctness. A CPU that passes a few hand-written tests can still hide bugs, so verification had to be systematic</li>
+        </ul>
+      </section>
+
+      <section id="process">
+        <div class="label">03</div>
+        <h2>Design process</h2>
+        <p></p>
+        </ul>
+          <li>Datapath (digital design): I built the processor around the fetch–decode–execute–writeback cycle. After fetch, decode, the ALU and memory access run as a single combinational stage, which gives a two-cycle baseline per instruction. One commit signal gates every write to registers and memory, so no instruction changes state until it is complete. I added instructions one type at a time and tested each before moving on: arithmetic first, then branches, loads, stores and halt.</li>
+          <li>Verification: I verified the CPU with a SystemVerilog testbench that has a driver, a monitor and a scoreboard to check results automatically. I combined directed tests for specific instructions and edge cases with constrained-random instruction streams, added assertions to catch protocol violations, and measured coverage against a target of 98%. The track ended with a bug hunt to find 3 bugs hidden in an encrypted reference CPU.</li>
+          <li>Physical design: I took the verified CPU from SystemVerilog to a routed chip layout on SkyWater's 130 nm process in Cadence Innovus. The flow covered synthesis to standard cells, floorplanning around the SRAM macros, building the power grid, placement and routing with a clock tree, and DRC/LVS signoff to confirm the layout follows the foundry's rules and matches the circuit.</li>
+        <div class="gallery">
+          <figure>
+            <!-- Replace with: <img src="images/wreck-racing-1.jpg" alt="..."> -->
+            <img src="Portfolio-Images/cpu1.png" alt="CPU Debug Waveform">
+            <figcaption>Fig. 1: Using the waveform to debug the encrypted CPU</figcaption>
+          </figure>
+          <figure>
+            <!-- Replace with: <img src="images/wreck-racing-1.jpg" alt="..."> -->
+            <img src="Portfolio-Images/cpu2.png" alt="Coverage Report">
+            <figcaption>Fig. 2: CPU testbench coverage report</figcaption>
+          </figure>
+          <figure>
+            <!-- Replace with: <img src="images/wreck-racing-1.jpg" alt="..."> -->
+            <img src="Portfolio-Images/cpu3.png" alt="Layout Debugging">
+            <figcaption>Fig. 3: Using LVS to find layout errors</figcaption>
+          </figure>
+          <figure>
+            <!-- Replace with: <img src="images/wreck-racing-1.jpg" alt="..."> -->
+            <img src="Portfolio-Images/cpu.png" alt="Final CPU">
+            <figcaption>Fig. 4: Final CPU Layout</figcaption>
+          </figure>
+        </div>
+
+        <!-- Optional: link a drawing or report PDF you uploaded to the repo -->
+        <p><a class="more" href="Portfolio-Images/docs/SOLIDWORKS Parametrization-Sacha Deb.pdf" target="_blank">View drawing (PDF) →</a></p>
+      </section>
+
+      <section id="results">
+        <div class="label">04</div>
+        <h2>Results</h2>
+        <div class="stats">
+          <div class="stat"><div class="num">98.86%</div><div class="what">DUT Test Coverage</div></div>
+          <div class="stat"><div class="num">3/3</div><div class="what">Encrypted Bugs Found</div></div>
+        </div>
+        <p></p>
+      </section>
+
+      <section id="learned">
+        <div class="label">05</div>
+        <h2>What I learned</h2>
+        <p></p>
+        </ul>
+          <li>Designing a chip has many parallels with designing a physical requirements from understanding the specifications to running tests.</li>
+          <li>It is important to have an in depth understanding of the specifications before even attempting to build the finished product.</li>
+          <li>I have to think outside of the box when it comes to testing scenarios. I cannot assume that the user of the product has the same understanding of it as I do and therefore will not make "stupid" mistakes.</li>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ===== Previous / Next project ===== -->
+  <div class="pager">
+    <a href="2110-bot.html">
+      <span class="label">← Back</span>
+      <strong>ME 2110 Competition Robot</strong>
+    </a>
+    <a class="next" href="bottle.html">
+      <span class="label">Next →</span>
+      <strong>Parametric Water Bottle Generator</strong>
+    </a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span class="year">2026</span> Sacha Deb</span>
+    <span>Built with HTML &amp; GitHub Pages</span>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll(".year").forEach(el => el.textContent = new Date().getFullYear());
+</script>
+</body>
+</html>
