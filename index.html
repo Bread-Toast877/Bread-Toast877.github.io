@@ -26,11 +26,11 @@
 <header class="hero" id="top">
   <div class="wrap">
     <div class="label">Mechanical Engineering · Georgia Tech · Class of 2028</div>
-    <h1>Hi, I'm Sacha.<br>I design and build things.</h1>
+    <h1>Sacha Deb.<br>Design | Prototyping | Manufacturing.</h1>
     <p class="lead">
       <!-- EDIT: one or two sentences about what you like to work on -->
       Mechanical engineering student focused on design, CAD, and hands-on fabrication,
-      from motorsport powertrain work to laser-cut aircraft kits.
+      from motorsport powertrain work to chip design.
     </p>
     <div class="badges">
       <span class="badge accent">SOLIDWORKS CSWP</span>
@@ -39,9 +39,9 @@
       <!-- EDIT: add or remove badges -->
     </div>
     <div class="buttons">
-      <a class="btn primary" href="#projects">See my work</a>
+      <a class="btn primary" href="#projects">My Work</a>
       <!-- EDIT: upload resume.pdf to the repo root -->
-      <a class="btn" href="resume.pdf" target="_blank">Résumé (PDF)</a>
+      <a class="btn" href="docs/resume11_29_26" target="_blank">Résumé (PDF)</a>
     </div>
   </div>
 </header>
@@ -202,25 +202,30 @@
         <h3>CAD &amp; Design</h3>
         <ul>
           <li>SOLIDWORKS (CSWP)</li>
-          <li>GD&amp;T</li>
-          <li>Engineering drawings</li>
-          <li>Add more…</li>
+          <li>Fusion</li>
+          <li>Rhino 8 Grasshopper</li>
+          <li>ANSYS</li>
         </ul>
       </div>
       <div class="box">
         <h3>Fabrication</h3>
         <ul>
-          <li>Laser cutting</li>
-          <li>Add: machining, welding, 3D printing…</li>
+          <li>Machining</li>
+          <li>Laser Cutting</li>
+          <li>3D Printing</li>
+          <li>GD&amp;T</li>
+          <li>Mechatronics</li>
         </ul>
       </div>
       <div class="box">
-        <h3>Software &amp; Analysis</h3>
+        <h3>Programming</h3>
         <ul>
-          <li>Python</li>
-          <li>C# / SQL</li>
+          <li>MATLAB</li>
+          <li>C/C#</li>
           <li>SystemVerilog</li>
-          <li>Power-systems modeling</li>
+          <li>Java</li>
+          <li>Arduino</li>
+          <li>Cadence Software</li>
         </ul>
       </div>
     </div>
@@ -233,25 +238,58 @@
     <div class="label">03 / Experience</div>
     <h2>Experience</h2>
     <div class="timeline">
+      
       <div class="job">
-        <div class="when">20XX – Present</div>
+        <div class="when">Spring 2026 – Present</div>
         <div>
-          <h3>Intern</h3>
-          <div class="org">LCG Consulting</div>
+          <h3>Aerodynamics &amp; Powertrain Teams</h3>
+          <div class="org">Georgia Tech Wreck Racing</div>
           <ul>
-            <li>Power systems modeling and transmission planning analysis for ERCOT and other markets</li>
-            <li>Data center siting studies using production cost simulation</li>
-            <li>EDIT: a highlight with a concrete outcome</li>
+            <li>Member of the Grassroots Motorsports $2,000 Challenge team (2nd place overall, 2026), building a competition car under a strict total-cost cap</li>
+            <li>Designed bumper mounts in SOLIDWORKS to be water jetted from sheet steel; ran preliminary FEA on team aero components to check stress under aerodynamic load</li>
+            <li>Designed and built an adjustable reverse-cowl air intake test bed in SOLIDWORKS and Fusion, measuring how different configurations affected airflow and engine performance; results set final hood geometry</li>
+            <li>Reworked the radiator and intercooler plumbing and mounting for an out-of-chassis engine run, bringing one of two VW Jetta engines to first start, ahead of a twin-engine Honda Civic build</li>
+            <li>Stripped a donor vehicle to recover wiring harness components; retimed engines and replaced worn parts during rebuild</li>
           </ul>
         </div>
       </div>
+
       <div class="job">
-        <div class="when">20XX – Present</div>
+        <div class="when">Spring 2026</div>
         <div>
-          <h3>Team Member, Aero &amp; Powertrain</h3>
-          <div class="org">Wreck Racing, Georgia Tech</div>
+          <h3>Undergraduate Researcher</h3>
+          <div class="org">Vertically Integrated Projects · Circular Economy VIP</div>
           <ul>
-            <li>EDIT: your responsibilities</li>
+            <li>Researched material-limited design for bottles made from the team's in-house biodegradable PLA, investigating how bottle geometry affects structural performance and user experience</li>
+            <li>Led development of a parametric bottle-design framework with a MATLAB slider interface driving SOLIDWORKS design tables, generating and comparing 100+ bottle variants</li>
+            <li>Evaluated variants through top-load, drop, and pressure simulations in ANSYS against measured PLA material limits</li>
+            <li>Presented parametric tool at end-of-term research review as well as to industry professionals at Dassault Systèmes</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="when">Summer 2026</div>
+        <div>
+          <h3>Engineering Intern</h3>
+          <div class="org">LCG Consulting</div>
+          <ul>
+            <li>Developed a C#/.NET tool that runs the UPLAN grid simulation model to identify which transmission lines limit new 75+ MW loads, determining which loads ERCOT can connect as curtailable before grid upgrades finish; deployed to client Electric Power Engineers</li>
+            <li>Led the firm's ERCOT Batch Zero research, mapping 70+ planned data centers to their grid connection points and ranking interconnection eligibility using queue data, PUCT filings, and satellite imagery</li>
+            <li>Attributed 250+ MISO load buses to real-world large loads (data centers, industrial facilities) using permitting records, utility filings, and satellite imagery, with a confidence-tier system to validate model inputs against physical reality</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="when">Fall 2026 – Present</div>
+        <div>
+          <h3>Digital Design Team Member</h3>
+          <div class="org">SiliconJackets</div>
+          <ul>
+            <li>Designed a multi-cycle RV32I-subset CPU in SystemVerilog and took it from RTL to routed physical layout on SkyWater 130nm in Cadence Innovus, including SRAM macro floorplanning, power distribution, and DRC/LVS signoff</li>
+            <li>Built a constrained-random verification testbench in Cadence Xcelium reaching 98%+ code coverage, isolating 3 injected bugs in an encrypted CPU to minimal reproducing programs</li>
+            <li>Leading end-to-end design of a bus arbiter, from writing the requirements spec through implementation and synthesis</li>
           </ul>
         </div>
       </div>
@@ -264,11 +302,11 @@
 <section id="contact" class="contact">
   <div class="wrap">
     <div class="label">04 / Contact</div>
-    <h2>Let's talk.</h2>
+    <h2>Contact me.</h2>
     <p>Looking for Summer 2027 mechanical engineering internships.</p>
     <div class="buttons">
       <!-- EDIT: your real links -->
-      <a class="btn primary" href="mailto:sacha@sazo.us">Email me</a>
+      <a class="btn primary" href="mailto:sacha@sazo.us">Email me (sacha@sazo.us)</a>
       <a class="btn" href="https://www.linkedin.com/in/sacha-deb" target="_blank">LinkedIn</a>
     </div>
   </div>
