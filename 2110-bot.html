@@ -1,1 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- EDIT: page title shown in the browser tab -->
+<title>Piper Cub: 1/6 Scale Model</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+<!--
+  PROJECT PAGE TEMPLATE
+  To make another project page:
+    1. Copy this file and rename it (e.g. cub-kit.html, me2110.html).
+    2. Make sure the card on index.html has the same href.
+    3. Replace the text marked EDIT and the photo placeholders.
+    4. Update the "Previous / Next" links at the bottom.
+-->
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="index.html">SACHA_</a>
+    <ul>
+      <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="index.html#skills">Skills</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ===== Header ===== -->
+  <header class="p-head">
+    <a class="back" href="index.html#projects">← All projects</a>
+    <div class="label" style="margin-top:24px">01 · Piper Cub</div>
+    <!--<h1>Wreck Racing: Twin-Engine Civic</h1>-->
+    <p class="lead">
+      <!-- EDIT: one or two sentences. What is it, and what was your part? -->
+      A 1/6 scale Piper J-3 Cub designed from scratch as a laser-cut plywood kit, where every part is flat, cut on a laser, and assembled by hand into a display model.
+    </p>
+  </header>
+
+  <!-- ===== Cover image ===== -->
+  <div class="cover">
+    <!-- Replace with: <img src="images/wreck-racing-cover.jpg" alt="Describe the photo"> -->
+    <img src="Portfolio-Images/Piper Cub Frame Outline.png" alt="3D sketch of cub frame">
+  </div>
+
+  <!-- ===== Spec sheet (like a drawing title block) ===== -->
+  <dl class="specs">
+    <div><dt>Role</dt><dd>Designer, Builder</dd></div>
+    <div><dt>Status</dt><dd>In Progress</dd></div>
+    <div><dt>Timeline</dt><dd>Fall 2026 - Present</dd></div>
+    <div><dt>Tools</dt><dd>SOLIDWORKS, Trotec Laser Cutter</dd></div>
+  </dl>
+
+  <!-- ===== Body with side menu ===== -->
+  <div class="p-body">
+    <ul class="toc">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#problem">Design Challenges</a></li>
+      <li><a href="#process">Design Process</a></li>
+      <!--<li><a href="#results">Results</a></li>
+      <li><a href="#learned">What I learned</a></li>-->
+    </ul>
+
+    <div class="p-content">
+
+      <section id="overview">
+        <div class="label">01</div>
+        <h2>Overview</h2>
+        <p>The J-3 Cub is one of the most recognizable light aircraft ever built. I wanted to see whether its welded-tube fuselage and fabric-covered wings could be turned into a kit made only of flat plywood parts. I'm building it as a display piece, which let me focus on accuracy and fit rather than flight loads.</p>
+      </section>
+
+      <section id="challenges">
+        <div class="label">02</div>
+        <h2>Design Challenges</h2>
+        <p></p>
+        <ul>
+          <li>Every part has to be flat and cut from one stock thickness, 1/8" plywood</li>
+          <li>Parts lock together with slots and tabs, so the fit has to be tight enough to hold its shape but loose enough to assemble by hand</li>
+          <li>Joints often connect parts that sit in different planes, such as formers meeting stringers and ribs meeting spars. Small errors add up across those joints</li>
+          <li>Original engineering drawings are hard to find and were made in the 1940s</li>
+        </ul>
+      </section>
+
+      <section id="process">
+        <div class="label">03</div>
+        <h2>Design process</h2>
+        <p></p>
+        </ul>
+          <li>Collect original engineering drawings and calculate new dimensions at reduced scale</li>
+          <li>Fully sketch the fuselage tubing in SOLIDWORKS</li>
+          <li>Extrude fuselage sketch into parts that can be cut from a flat sheet, incorporating joints for secure connection</li>
+
+        <div class="gallery">
+          <figure>
+            <!-- Replace with: <img src="images/wreck-racing-1.jpg" alt="..."> -->
+            <img src="Portfolio-Images/cub3.png" alt="Reference drawing to calculate dimensions and geometry">
+            <figcaption>Fig. 1: Original engineering Drawing</figcaption>
+          </figure>
+          <figure>
+            <!-- Replace with: <img src="images/wreck-racing-1.jpg" alt="..."> -->
+            <img src="Portfolio-Images/Piper Cub Frame Outline.png" alt="3D sketch of cub frame">
+            <figcaption>Fig. 2: 3D sketch of full fuselage geometry</figcaption>
+          </figure>
+          <figure>
+            <!-- Replace with: <img src="images/wreck-racing-1.jpg" alt="..."> -->
+            <img src="Portfolio-Images/cub1.png" alt="Extruded turtledeck">
+            <figcaption>Fig. 3: Extruded turtledeck fuselage section</figcaption>
+          </figure>
+          <figure>
+            <!-- Replace with: <img src="images/wreck-racing-1.jpg" alt="..."> -->
+            <img src="Portfolio-Images/cub2.png" alt="Extruded lower frame">
+            <figcaption>Fig. 4: Extruded lower fuselage section</figcaption>
+          </figure>
+          
+        </div>
+
+        <!-- Optional: link a drawing or report PDF you uploaded to the repo -->
+        <!-- <p><a class="more" href="docs/wreck-racing-drawing.pdf" target="_blank">View drawing (PDF) →</a></p> -->
+      </section>
+
+      <!--<section id="results">
+        <div class="label">04</div>
+        <h2>Results</h2>
+         EDIT: put your real numbers here, or delete this block
+        <div class="stats">
+          <div class="stat"><div class="num">00%</div><div class="what">EDIT: e.g. weight reduction</div></div>
+          <div class="stat"><div class="num">00</div><div class="what">EDIT: e.g. parts designed</div></div>
+          <div class="stat"><div class="num">00 hrs</div><div class="what">EDIT: e.g. fabrication time</div></div>
+        </div>
+        <p>EDIT: How it performed, testing you did, and whether it met the requirements.</p>
+      </section>
+
+      <section id="learned">
+        <div class="label">05</div>
+        <h2>What I learned</h2>
+        <p>EDIT: One or two takeaways, and what you'd do differently. Recruiters like reading this part.</p>
+      </section>-->
+
+    </div>
+  </div>
+
+  <!-- ===== Previous / Next project ===== -->
+  <div class="pager">
+    <a href="index.html#projects">
+      <span class="label">← Back</span>
+      <strong>All projects</strong>
+    </a>
+    <a class="next" href="2110-bot.html">
+      <span class="label">Next →</span>
+      <strong>ME 2110 Competition Robot</strong>
+    </a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span class="year">2026</span> Sacha Deb</span>
+    <span>Built with HTML &amp; GitHub Pages</span>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll(".year").forEach(el => el.textContent = new Date().getFullYear());
+</script>
+</body>
+</html>
