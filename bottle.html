@@ -119,8 +119,9 @@
         <h2>What I learned</h2>
         <p></p>
         </ul>
-          <li>Combining two separate tools often requires thinking outside the box in order to integrate them as simply as possible.</li>
-          <li>Researching customer and legal requirements is always the best place to start when it comes to designing new products as many of the dimensions have already been standardized.</li>
+          <li>A parametric model has to work at every setting, not just one. A model that looks right at its default size can still fail to rebuild when the sliders move. I learned to choose references and relationships carefully so the geometry stays valid across the whole range of inputs.</li>
+          <li>Building a tool for other people changes the design. Teammates without CAD experience had to be able to use it, so I had to decide which parameters to expose as sliders and which to lock. Too many options make a tool confusing, and too few make it useless.</li>
+          <li>Automation pays off when you need to compare many designs. Connecting MATLAB, Excel and SOLIDWORKS took real setup time up front, but it let us generate and compare 100+ variants, which would never have been practical by hand.</li>
       </section>
 
     </div>
