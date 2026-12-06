@@ -1,1 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- EDIT: page title shown in the browser tab -->
+<title>SiliconJackts: RISC V CPU</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+<!--
+  PROJECT PAGE TEMPLATE
+  To make another project page:
+    1. Copy this file and rename it (e.g. cub-kit.html, me2110.html).
+    2. Make sure the card on index.html has the same href.
+    3. Replace the text marked EDIT and the photo placeholders.
+    4. Update the "Previous / Next" links at the bottom.
+-->
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="index.html">SACHA_</a>
+    <ul>
+      <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="index.html#skills">Skills</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ===== Header ===== -->
+  <header class="p-head">
+    <a class="back" href="index.html#projects">← All projects</a>
+    <div class="label" style="margin-top:24px">03 · SiliconJackets RISC V CPU</div>
+    <!--<h1>Wreck Racing: Twin-Engine Civic</h1>-->
+    <p class="lead">
+      <!-- EDIT: one or two sentences. What is it, and what was your part? -->
+      An autonomous robot built by a four-person team for ME 2110's final competition. It completed every field task in a 40-second run and finished in the top 16 of 84 teams.
+    </p>
+  </header>
+
+  <!-- ===== Cover image ===== -->
+  <div class="cover">
+    <!-- Replace with: <img src="images/wreck-racing-cover.jpg" alt="Describe the photo"> -->
+    <img src="Portfolio-Images/robot1.png" alt="Final Robot">
+  </div>
+
+  <!-- ===== Spec sheet (like a drawing title block) ===== -->
+  <dl class="specs">
+    <div><dt>Role</dt><dd>Designer, Builder</dd></div>
+    <div><dt>Status</dt><dd>Completed</dd></div>
+    <div><dt>Timeline</dt><dd>Fall 2026 - Present</dd></div>
+    <div><dt>Tools</dt><dd>SOLIDWORKS, Laser Cutter, 3D Printer, Arduino</dd></div>
+  </dl>
+
+  <!-- ===== Body with side menu ===== -->
+  <div class="p-body">
+    <ul class="toc">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#problem">Design Challenges</a></li>
+      <li><a href="#process">Design Process</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#learned">What I learned</a></li>
+    </ul>
+
+    <div class="p-content">
+
+      <section id="overview">
+        <div class="label">01</div>
+        <h2>Overview</h2>
+        <p>ME 2110 (Creative Decisions and Design) ends with a head-to-head robot competition. Each team gets the same field, a 40-second autonomous run and a $120 budget, and has to choose which tasks to attempt and design a robot to complete them. Our team built a robot that completed every task on the field, including precision grabbing and dispensing, reaching, and item routing.</p>
+      </section>
+
+      <section id="challenges">
+        <div class="label">02</div>
+        <h2>Design Challenges</h2>
+        <p></p>
+        <ul>
+          <li>Fully autonomous, so no driver could correct mistakes during the run</li>
+          <li>40 seconds to complete every task, which made timing and sequencing as important as the mechanisms</li>
+          <li>A $120 budget for all motors, sensors and materials</li>
+          <li>Must be robust and easily repairable in case of damage during the competition</li>
+        </ul>
+      </section>
+
+      <section id="process">
+        <div class="label">03</div>
+        <h2>Design process</h2>
+        <p></p>
+        </ul>
+          <li>Defining the problem: We ranked customer requirements in a House of Quality, broke the robot's job into a function tree, and turned the results into a specification sheet with measurable targets</li>
+          <li>Concept Selection: We used a morphological chart to select the best combination of mechanisms for our customer requirements</li>
+          <li>My subsystem: Designed and built a 3-tiered frame to be cut from mdf and fit with finger joints. Fastened with standardized 8-32 hardware and hammer inserts to ensure ease of assembly. Designed and built a dispenser mechanism using a limit switch to detect block heights triggering a solenoid to dispense ping pong balls into correct section of rotating centerpiece. Designed and built a drivetrain using a 1:1 herringbone gear ratio to allow for speed and power.</li>
+          <li>Testing and iteration: The course was structured to have mock competitions every 2 weeks so robot was rebuilt from the ground up each time based on our findings.</li>
+        <div class="gallery">
+          <figure>
+            <!-- Replace with: <img src="images/wreck-racing-1.jpg" alt="..."> -->
+            <img src="Portfolio-Images/robotstartcad.png" alt="Starting Robot Configuration">
+            <figcaption>Fig. 1: Robot starting configuration with arrows indicating mechanism movement</figcaption>
+          </figure>
+          <figure>
+            <!-- Replace with: <img src="images/wreck-racing-1.jpg" alt="..."> -->
+            <img src="Portfolio-Images/robotdeployed.png" alt="Deployed Robot">
+            <figcaption>Fig. 2: Robot fully deployed and extended</figcaption>
+          </figure>
+          <figure>
+            <!-- Replace with: <img src="images/wreck-racing-1.jpg" alt="..."> -->
+            <img src="Portfolio-Images/robot cannonballs.png" alt="Robot Dispenser Mechanism">
+            <figcaption>Fig. 3: Side by side view of the dispenser and limit switch assemblies</figcaption>
+          </figure>
+          <figure>
+            <!-- Replace with: <img src="images/wreck-racing-1.jpg" alt="..."> -->
+            <img src="Portfolio-Images/robotdrivetrain.png" alt="Robot Drivetrain">
+            <figcaption>Fig. 4: Close up view of the drivetrain assembly</figcaption>
+          </figure>
+          
+        </div>
+
+        <!-- Optional: link a drawing or report PDF you uploaded to the repo -->
+        <!-- <p><a class="more" href="docs/wreck-racing-drawing.pdf" target="_blank">View drawing (PDF) →</a></p> -->
+      </section>
+
+      <section id="results">
+        <div class="label">04</div>
+        <h2>Results</h2>
+        <div class="stats">
+          <div class="stat"><div class="num">6/6</div><div class="what">Challenges Completed</div></div>
+          <div class="stat"><div class="num">Top 16</div><div class="what">Out of 84 Teams</div></div>
+          <div class="stat"><div class="num">1</div><div class="what">Rank in Class Section</div></div>
+        </div>
+        <p></p>
+      </section>
+
+      <section id="learned">
+        <div class="label">05</div>
+        <h2>What I learned</h2>
+        <p></p>
+        </ul>
+          <li>Standardizing hardware and design practices allow for a more coherent robot</li>
+          <li>Building in slots and devices allowing for adaptation of mechanisms is important for building a consistent robot</li>
+          <li>It is better to evolve a design than to rebuild it from the ground up under time constraints</li>
+          <li>Allowing more time for testing helps spot errors not visible in CAD</li>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ===== Previous / Next project ===== -->
+  <div class="pager">
+    <a href="piper-cub.html">
+      <span class="label">← Back</span>
+      <strong>Piper J3 Cub Model</strong>
+    </a>
+    <a class="next" href="cpu.html">
+      <span class="label">Next →</span>
+      <strong>SiliconJackets RV32I CPU</strong>
+    </a>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span class="year">2026</span> Sacha Deb</span>
+    <span>Built with HTML &amp; GitHub Pages</span>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll(".year").forEach(el => el.textContent = new Date().getFullYear());
+</script>
+</body>
+</html>
