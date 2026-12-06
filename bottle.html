@@ -39,22 +39,21 @@
     <!--<h1>Wreck Racing: Twin-Engine Civic</h1>-->
     <p class="lead">
       <!-- EDIT: one or two sentences. What is it, and what was your part? -->
-      A small RISC-V processor I designed, verified and laid out as part of SiliconJackets' onboarding for Georgia Tech's student chip design team, following the same flow used to build real chips.
-    </p>
+      A parametric design tool that turns a few slider inputs into a complete water bottle model, so the Circular Economy VIP team could explore hundreds of designs for its biodegradable PLA bottle without remodeling each one by hand.
   </header>
 
   <!-- ===== Cover image ===== -->
   <div class="cover">
     <!-- Replace with: <img src="images/wreck-racing-cover.jpg" alt="Describe the photo"> -->
-    <img src="Portfolio-Images/cpu.png" alt="Final CPU Layout">
+    <img src="Portfolio-Images/Bottle Render 2.jpg" alt="Bottle Render">
   </div>
 
   <!-- ===== Spec sheet (like a drawing title block) ===== -->
   <dl class="specs">
-    <div><dt>Role</dt><dd>Designer, Verification Engineer</dd></div>
+    <div><dt>Role</dt><dd>Undergraduate Researcher</dd></div>
     <div><dt>Status</dt><dd>Completed</dd></div>
-    <div><dt>Timeline</dt><dd>Fall 2026</dd></div>
-    <div><dt>Tools</dt><dd>SystemVerilog, Cadence Software</dd></div>
+    <div><dt>Timeline</dt><dd>Spring 2026</dd></div>
+    <div><dt>Tools</dt><dd>SOLIDWORKS, MATLAB, SOLIDWORKS Visualize</dd></div>
   </dl>
 
   <!-- ===== Body with side menu ===== -->
@@ -63,7 +62,6 @@
       <li><a href="#overview">Overview</a></li>
       <li><a href="#problem">Design Challenges</a></li>
       <li><a href="#process">Design Process</a></li>
-      <li><a href="#results">Results</a></li>
       <li><a href="#learned">What I learned</a></li>
     </ul>
 
@@ -72,7 +70,7 @@
       <section id="overview">
         <div class="label">01</div>
         <h2>Overview</h2>
-        <p>SiliconJackets is Georgia Tech's student team for designing and taping out chips. New members go through three onboarding tracks built around one shared project, a small CPU. I completed all three: digital design (writing the processor), design verification (proving it works) and physical design (turning the code into a chip layout). I came in with no hardware design experience, so this was my first time building logic at the register-transfer level.</p>
+        <p>Georgia Tech's Circular Economy VIP (Vertically Integrated Projects) researches products that can be made, used and returned to the material stream without waste. The team was developing a water bottle from its own biodegradable PLA, and needed a fast way to explore bottle shapes against the material's limits. My part was to build the design tool: a parametric model where changing a few key dimensions regenerates the whole bottle.</p>
       </section>
 
       <section id="challenges">
@@ -80,10 +78,10 @@
         <h2>Design Challenges</h2>
         <p></p>
         <ul>
-          <li>A new way of thinking. Hardware runs in parallel on every clock edge, so the design is about timing and data flow, not a sequence of steps like software</li>
-          <li>Exact instruction behavior. The CPU had to run a required set of instructions (add, addi, sub, sll, srl, lw, sw, beq and ebreak) exactly as the RISC-V spec defines them</li>
-          <li>Working with given scaffolding. The fetch unit, register file, SRAM macros and memory controller were provided, so my datapath had to match their interfaces and timing</li>
-          <li>Proving correctness. A CPU that passes a few hand-written tests can still hide bugs, so verification had to be systematic</li>
+          <li>Speed of iteration. Remodeling a bottle by hand for every design idea was too slow to explore the design space properly</li>
+          <li>Valid geometry across every combination. The model had to rebuild cleanly at any slider setting without broken features or failed rebuilds</li>
+          <li>Usable by non-CAD users. Teammates without SOLIDWORKS experience needed to be able to generate designs</li>
+          <li>Integration with SOLIDWORKS. Writing the sliders themselves in MATLAB was fairly trivial, but translating those results into a physical model was where the difficulty came from</li>
         </ul>
       </section>
 
@@ -92,29 +90,22 @@
         <h2>Design process</h2>
         <p></p>
         </ul>
-          <li>Datapath (digital design): I built the processor around the fetch–decode–execute–writeback cycle. After fetch, decode, the ALU and memory access run as a single combinational stage, which gives a two-cycle baseline per instruction. One commit signal gates every write to registers and memory, so no instruction changes state until it is complete. I added instructions one type at a time and tested each before moving on: arithmetic first, then branches, loads, stores and halt.</li>
-          <li>Verification: I verified the CPU with a SystemVerilog testbench that has a driver, a monitor and a scoreboard to check results automatically. I combined directed tests for specific instructions and edge cases with constrained-random instruction streams, added assertions to catch protocol violations, and measured coverage against a target of 98%. The track ended with a bug hunt to find 3 bugs hidden in an encrypted reference CPU.</li>
-          <li>Physical design: I took the verified CPU from SystemVerilog to a routed chip layout on SkyWater's 130 nm process in Cadence Innovus. The flow covered synthesis to standard cells, floorplanning around the SRAM macros, building the power grid, placement and routing with a clock tree, and DRC/LVS signoff to confirm the layout follows the foundry's rules and matches the circuit.</li>
+          <li>Defining the parameters: I chose the inputs that control the bottle's shape based on our team's design document derived from measurments from existing water bottles as well as government regulations.</li>
+          <li>Building the parametric model: I plotted the key dimensions in solidworks on a grid that I then connected with curves that could be manipulated by design tables.</li>
+          <li>Automating it: I built a MATLAB interface with sliders for each parameter. MATLAB writes the values to an Excel design table, and SOLIDWORKS rebuilds the model from that table, so many variants can be created at once.</li>
+          <li>Presenting: I demonstrated the tool to the team and faculty at the end-of-term review and got feedback from industry professionals at Dassault Systèmes.</li>
         <div class="gallery">
           <figure>
             <!-- Replace with: <img src="images/wreck-racing-1.jpg" alt="..."> -->
-            <img src="Portfolio-Images/cpu1.png" alt="CPU Debug Waveform">
-            <figcaption>Fig. 1: Using the waveform to debug the encrypted CPU</figcaption>
+            <img src="Portfolio-Images/Bottle Render (3).jpg" alt="Bottle Render 1">
+            <figcaption>Fig. 1: A bottle designed by combining dimensions of industry leading bottles</figcaption>
           </figure>
           <figure>
             <!-- Replace with: <img src="images/wreck-racing-1.jpg" alt="..."> -->
-            <img src="Portfolio-Images/cpu2.png" alt="Coverage Report">
-            <figcaption>Fig. 2: CPU testbench coverage report</figcaption>
+            <img src="Portfolio-Images/Bottle Render 2.jpg" alt="Bottle Render 2">
+            <figcaption>Fig. 2: A render of a bottle design presented to industry experts</figcaption>
           </figure>
           <figure>
-            <!-- Replace with: <img src="images/wreck-racing-1.jpg" alt="..."> -->
-            <img src="Portfolio-Images/cpu3.png" alt="Layout Debugging">
-            <figcaption>Fig. 3: Using LVS to find layout errors</figcaption>
-          </figure>
-          <figure>
-            <!-- Replace with: <img src="images/wreck-racing-1.jpg" alt="..."> -->
-            <img src="Portfolio-Images/cpu.png" alt="Final CPU">
-            <figcaption>Fig. 4: Final CPU Layout</figcaption>
           </figure>
         </div>
 
@@ -123,24 +114,13 @@
         <iframe src="docs/SOLIDWORKS Parametrization-Sacha Deb.pdf" width="100%" height="600" style="border:1px solid var(--ink);"></iframe>
       </section>
 
-      <section id="results">
-        <div class="label">04</div>
-        <h2>Results</h2>
-        <div class="stats">
-          <div class="stat"><div class="num">98.86%</div><div class="what">DUT Test Coverage</div></div>
-          <div class="stat"><div class="num">3/3</div><div class="what">Encrypted Bugs Found</div></div>
-        </div>
-        <p></p>
-      </section>
-
       <section id="learned">
         <div class="label">05</div>
         <h2>What I learned</h2>
         <p></p>
         </ul>
-          <li>Designing a chip has many parallels with designing a physical requirements from understanding the specifications to running tests.</li>
-          <li>It is important to have an in depth understanding of the specifications before even attempting to build the finished product.</li>
-          <li>I have to think outside of the box when it comes to testing scenarios. I cannot assume that the user of the product has the same understanding of it as I do and therefore will not make "stupid" mistakes.</li>
+          <li>Combining two separate tools often requires thinking outside the box in order to integrate them as simply as possible.</li>
+          <li>Researching customer and legal requirements is always the best place to start when it comes to designing new products as many of the dimensions have already been standardized.</li>
       </section>
 
     </div>
@@ -150,11 +130,11 @@
   <div class="pager">
     <a href="2110-bot.html">
       <span class="label">← Back</span>
-      <strong>ME 2110 Competition Robot</strong>
+      <strong>SiliconJackts RISC V CPU</strong>
     </a>
     <a class="next" href="bottle.html">
       <span class="label">Next →</span>
-      <strong>Parametric Water Bottle Generator</strong>
+      <strong>CAT 50 Spindle Design</strong>
     </a>
   </div>
 
