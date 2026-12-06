@@ -137,9 +137,9 @@
         <h2>What I learned</h2>
         <p></p>
         </ul>
-          <li>Designing a chip has many parallels with designing a physical requirements from understanding the specifications to running tests.</li>
-          <li>It is important to have an in depth understanding of the specifications before even attempting to build the finished product.</li>
-          <li>I have to think outside of the box when it comes to testing scenarios. I cannot assume that the user of the product has the same understanding of it as I do and therefore will not make "stupid" mistakes.</li>
+          <li>Chip design follows the same process as mechanical design. Both start from a specification, move through detailed design and end with testing against requirements. The tools are different, but the engineering discipline is the same.</li>
+          <li>Understand the spec completely before building anything. Exactly how each instruction behaves, including edge cases like writes to register x0 or shift amounts over 31, decided the design. Misreading one detail early meant rework later.</li>
+          <li>Test for the mistakes you wouldn't make. I can't assume every user understands the design the way I do. Good verification means deliberately trying inputs that seem unreasonable, because that's where hidden bugs show up. The constrained-random tests and the bug hunt both reinforced this.</li>
       </section>
 
     </div>
