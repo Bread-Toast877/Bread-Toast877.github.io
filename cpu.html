@@ -46,7 +46,7 @@
   <!-- ===== Cover image ===== -->
   <div class="cover">
     <!-- Replace with: <img src="images/wreck-racing-cover.jpg" alt="Describe the photo"> -->
-    <img src="Portfolio-Images/robot1.png" alt="Final Robot">
+    <img src="Portfolio-Images/cpu.png" alt="Final CPU Layout">
   </div>
 
   <!-- ===== Spec sheet (like a drawing title block) ===== -->
@@ -54,7 +54,7 @@
     <div><dt>Role</dt><dd>Designer, Verification Engineer</dd></div>
     <div><dt>Status</dt><dd>Completed</dd></div>
     <div><dt>Timeline</dt><dd>Fall 2026</dd></div>
-    <div><dt>Tools</dt><dd>SOLIDWORKS, Laser Cutter, 3D Printer, Arduino</dd></div>
+    <div><dt>Tools</dt><dd>SystemVerilog, Cadence Software</dd></div>
   </dl>
 
   <!-- ===== Body with side menu ===== -->
@@ -72,7 +72,7 @@
       <section id="overview">
         <div class="label">01</div>
         <h2>Overview</h2>
-        <p>ME 2110 (Creative Decisions and Design) ends with a head-to-head robot competition. Each team gets the same field, a 40-second autonomous run and a $120 budget, and has to choose which tasks to attempt and design a robot to complete them. Our team built a robot that completed every task on the field, including precision grabbing and dispensing, reaching, and item routing.</p>
+        <p>SiliconJackets is Georgia Tech's student team for designing and taping out chips. New members go through three onboarding tracks built around one shared project, a small CPU. I completed all three: digital design (writing the processor), design verification (proving it works) and physical design (turning the code into a chip layout). I came in with no hardware design experience, so this was my first time building logic at the register-transfer level.</p>
       </section>
 
       <section id="challenges">
@@ -80,10 +80,10 @@
         <h2>Design Challenges</h2>
         <p></p>
         <ul>
-          <li>Fully autonomous, so no driver could correct mistakes during the run</li>
-          <li>40 seconds to complete every task, which made timing and sequencing as important as the mechanisms</li>
-          <li>A $120 budget for all motors, sensors and materials</li>
-          <li>Must be robust and easily repairable in case of damage during the competition</li>
+          <li>A new way of thinking. Hardware runs in parallel on every clock edge, so the design is about timing and data flow, not a sequence of steps like software</li>
+          <li>Exact instruction behavior. The CPU had to run a required set of instructions (add, addi, sub, sll, srl, lw, sw, beq and ebreak) exactly as the RISC-V spec defines them</li>
+          <li>Working with given scaffolding. The fetch unit, register file, SRAM macros and memory controller were provided, so my datapath had to match their interfaces and timing</li>
+          <li>Proving correctness. A CPU that passes a few hand-written tests can still hide bugs, so verification had to be systematic</li>
         </ul>
       </section>
 
@@ -92,32 +92,30 @@
         <h2>Design process</h2>
         <p></p>
         </ul>
-          <li>Defining the problem: We ranked customer requirements in a House of Quality, broke the robot's job into a function tree, and turned the results into a specification sheet with measurable targets</li>
-          <li>Concept Selection: We used a morphological chart to select the best combination of mechanisms for our customer requirements</li>
-          <li>My subsystem: Designed and built a 3-tiered frame to be cut from mdf and fit with finger joints. Fastened with standardized 8-32 hardware and hammer inserts to ensure ease of assembly. Designed and built a dispenser mechanism using a limit switch to detect block heights triggering a solenoid to dispense ping pong balls into correct section of rotating centerpiece. Designed and built a drivetrain using a 1:1 herringbone gear ratio to allow for speed and power.</li>
-          <li>Testing and iteration: The course was structured to have mock competitions every 2 weeks so robot was rebuilt from the ground up each time based on our findings.</li>
+          <li>Datapath (digital design): I built the processor around the fetch–decode–execute–writeback cycle. After fetch, decode, the ALU and memory access run as a single combinational stage, which gives a two-cycle baseline per instruction. One commit signal gates every write to registers and memory, so no instruction changes state until it is complete. I added instructions one type at a time and tested each before moving on: arithmetic first, then branches, loads, stores and halt.</li>
+          <li>Verification: I verified the CPU with a SystemVerilog testbench that has a driver, a monitor and a scoreboard to check results automatically. I combined directed tests for specific instructions and edge cases with constrained-random instruction streams, added assertions to catch protocol violations, and measured coverage against a target of 98%. The track ended with a bug hunt to find 3 bugs hidden in an encrypted reference CPU.</li>
+          <li>Physical design: I took the verified CPU from SystemVerilog to a routed chip layout on SkyWater's 130 nm process in Cadence Innovus. The flow covered synthesis to standard cells, floorplanning around the SRAM macros, building the power grid, placement and routing with a clock tree, and DRC/LVS signoff to confirm the layout follows the foundry's rules and matches the circuit.</li>
         <div class="gallery">
           <figure>
             <!-- Replace with: <img src="images/wreck-racing-1.jpg" alt="..."> -->
-            <img src="Portfolio-Images/robotstartcad.png" alt="Starting Robot Configuration">
-            <figcaption>Fig. 1: Robot starting configuration with arrows indicating mechanism movement</figcaption>
+            <img src="Portfolio-Images/cpu1.png" alt="CPU Debug Waveform">
+            <figcaption>Fig. 1: Using the waveform to debug the encrypted CPU</figcaption>
           </figure>
           <figure>
             <!-- Replace with: <img src="images/wreck-racing-1.jpg" alt="..."> -->
-            <img src="Portfolio-Images/robotdeployed.png" alt="Deployed Robot">
-            <figcaption>Fig. 2: Robot fully deployed and extended</figcaption>
+            <img src="Portfolio-Images/cpu2.png" alt="Coverage Report">
+            <figcaption>Fig. 2: CPU testbench coverage report</figcaption>
           </figure>
           <figure>
             <!-- Replace with: <img src="images/wreck-racing-1.jpg" alt="..."> -->
-            <img src="Portfolio-Images/robot cannonballs.png" alt="Robot Dispenser Mechanism">
-            <figcaption>Fig. 3: Side by side view of the dispenser and limit switch assemblies</figcaption>
+            <img src="Portfolio-Images/cpu3.png" alt="Layout Debugging">
+            <figcaption>Fig. 3: Using LVS to find layout errors</figcaption>
           </figure>
           <figure>
             <!-- Replace with: <img src="images/wreck-racing-1.jpg" alt="..."> -->
-            <img src="Portfolio-Images/robotdrivetrain.png" alt="Robot Drivetrain">
-            <figcaption>Fig. 4: Close up view of the drivetrain assembly</figcaption>
+            <img src="Portfolio-Images/cpu.png" alt="Final CPU">
+            <figcaption>Fig. 4: Final CPU Layout</figcaption>
           </figure>
-          
         </div>
 
         <!-- Optional: link a drawing or report PDF you uploaded to the repo -->
@@ -128,9 +126,8 @@
         <div class="label">04</div>
         <h2>Results</h2>
         <div class="stats">
-          <div class="stat"><div class="num">6/6</div><div class="what">Challenges Completed</div></div>
-          <div class="stat"><div class="num">Top 16</div><div class="what">Out of 84 Teams</div></div>
-          <div class="stat"><div class="num">1</div><div class="what">Rank in Class Section</div></div>
+          <div class="stat"><div class="num">98.86%</div><div class="what">DUT Test Coverage</div></div>
+          <div class="stat"><div class="num">3/3</div><div class="what">Encrypted Bugs</div></div>
         </div>
         <p></p>
       </section>
